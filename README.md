@@ -1,8 +1,6 @@
 # Chasien Marketing Agency
 
-<div align="center">
-  <img src="public/demo.webp" alt="Chasien Landing Page Demo" width="100%" />
-</div>
+
 
 ## ✨ Overview
 
