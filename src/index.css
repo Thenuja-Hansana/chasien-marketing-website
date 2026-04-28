@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  /* === NEO-BRUTALISM COLOR TOKENS === */
+  --color-neo-bg: #fffdf5;
+  --color-neo-fg: #000000;
+  --color-neo-accent: #ff6b6b;
+  --color-neo-secondary: #ffd93d;
+  --color-neo-muted: #c4b5fd;
+  --color-neo-white: #ffffff;
+
+  /* === TYPOGRAPHY === */
+  --font-sans: "Space Grotesk", sans-serif;
+
+  /* === CUSTOM SHADOWS (hard offset, zero blur) === */
+  --shadow-neo-sm: 4px 4px 0px 0px #000;
+  --shadow-neo-md: 8px 8px 0px 0px #000;
+  --shadow-neo-lg: 12px 12px 0px 0px #000;
+  --shadow-neo-xl: 16px 16px 0px 0px #000;
+  --shadow-neo-white: 8px 8px 0px 0px #fff;
+}
+
+/* === GLOBAL BASE === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fffdf5;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* === BACKGROUND TEXTURES === */
+.bg-dots {
+  background-image: radial-gradient(#000 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+.bg-grid {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.bg-radial-dots {
+  background-image: radial-gradient(circle, #FFD93D 1.5px, transparent 2px);
+  background-size: 30px 30px;
+}
+
+/* === TYPOGRAPHY UTILITIES === */
+.text-stroke {
+  -webkit-text-stroke: 3px #000;
+  color: transparent;
+}
+
+.text-stroke-white {
+  -webkit-text-stroke: 3px #fff;
+  color: transparent;
+}
+
+/* === NEO SHADOWS === */
+.shadow-neo-sm {
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+.shadow-neo-md {
+  box-shadow: 8px 8px 0px 0px #000;
+}
+
+.shadow-neo-lg {
+  box-shadow: 12px 12px 0px 0px #000;
+}
+
+.shadow-neo-xl {
+  box-shadow: 16px 16px 0px 0px #000;
+}
+
+.shadow-neo-white {
+  box-shadow: 8px 8px 0px 0px #fff;
+}
+
+/* === ANIMATIONS === */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float-up {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes wiggle {
+
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+.animate-float {
+  animation: float-up 3s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+/* === REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-spin-slow,
+  .animate-bounce,
+  .animate-pulse,
+  .animate-float,
+  .animate-wiggle {
+    animation: none;
+  }
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fffdf5;
+  border-left: 2px solid #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #000;
+}
+
+/* === SELECTION === */
+::selection {
+  background: #ffd93d;
+  color: #000;
+}
